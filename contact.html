@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me contacter – Yvann N'Guetta</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dde4; --accent:#1f5fbf; --bg:#fafbfc; --ok:#1e7a46; --err:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  main { max-width:640px; margin:0 auto; padding:48px 24px 72px; }
+  h1 { margin:8px 0 4px; font-size:1.8rem; }
+  .intro { color:var(--muted); margin:0 0 8px; }
+  ul.themes { margin:6px 0 24px; padding-left:20px; color:var(--muted); }
+  form { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; display:grid; gap:16px; }
+  label { font-weight:600; font-size:.95rem; display:block; margin-bottom:4px; }
+  .opt { font-weight:400; color:var(--muted); }
+  input, textarea, select { width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  textarea { min-height:130px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid #bcd0f2; border-color:var(--accent); }
+  .hint { font-size:.85rem; color:var(--muted); margin-top:4px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  button { font:inherit; font-weight:600; padding:11px 16px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #statut { min-height:1.5em; margin:0; font-weight:600; }
+  #statut.ok { color:var(--ok); }
+  #statut.err { color:var(--err); }
+  a { color:var(--accent); }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a href="./index.html">← Retour au portfolio</a>
+  <h1>Me contacter</h1>
+  <p class="intro">Cette page accepte les demandes de cours, de coaching et les offres de CDD ou de CDI. Mes thèmes :</p>
+  <ul class="themes">
+    <li>Création de site web (HTML, WordPress, Elementor)</li>
+    <li>Excel (tableaux croisés, formules)</li>
+    <li>Marketing digital (réseaux sociaux)</li>
+    <li>Vente en ligne</li>
+    <li>Prise de parole en public</li>
+  </ul>
+
+  <form id="contact" novalidate>
+    <div>
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" type="text" required minlength="2" maxlength="80" autocomplete="name">
+    </div>
+    <div>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div>
+      <label for="organisation">Organisation <span class="opt">(facultatif)</span></label>
+      <input id="organisation" name="organisation" type="text" maxlength="120" autocomplete="organization">
+    </div>
+    <div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required minlength="10" maxlength="1500"></textarea>
+    </div>
+    <div class="row">
+      <div>
+        <label for="date_souhaitee">Date souhaitée <span class="opt">(facultatif)</span></label>
+        <input id="date_souhaitee" name="date_souhaitee" type="date">
+        <p class="hint">Le créneau sert seulement pour un coaching.</p>
+      </div>
+      <div>
+        <label for="heure_souhaitee">Heure souhaitée <span class="opt">(facultatif)</span></label>
+        <select id="heure_souhaitee" name="heure_souhaitee">
+          <option value=""></option>
+          <option value="09:00">09:00</option>
+          <option value="12:30">12:30</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" id="envoyer">Envoyer</button>
+    <p id="statut" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<script>
+  const URL_WEBHOOK = 'https://yvnn.app.n8n.cloud/webhook/contact-portfolio';
+  const form = document.getElementById('contact');
+  const bouton = document.getElementById('envoyer');
+  const statut = document.getElementById('statut');
+  const champs = ['nom', 'email', 'organisation', 'message', 'date_souhaitee', 'heure_souhaitee'];
+
+  // Date minimale : aujourd'hui (heure locale)
+  const auj = new Date();
+  const iso = new Date(auj.getTime() - auj.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.getElementById('date_souhaitee').min = iso;
+
+  function afficher(texte, classe) {
+    statut.textContent = texte;
+    statut.className = classe || '';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const corps = new URLSearchParams();
+    for (const nom of champs) corps.append(nom, form.elements[nom].value);
+
+    bouton.disabled = true;
+    afficher('Envoi en cours…');
+    try {
+      const rep = await fetch(URL_WEBHOOK, { method: 'POST', body: corps });
+      let data = null;
+      try { data = await rep.json(); } catch (_) { data = null; }
+
+      if (rep.status === 200 && data && data.ok === true) {
+        afficher(String(data.message || 'Demande reçue.') + ' Référence : ' + String(data.reference || ''), 'ok');
+        form.reset();
+      } else if (rep.status === 400 && data && data.message) {
+        afficher(String(data.message), 'err');
+      } else {
+        afficher("L'envoi a échoué. Réessayez dans quelques minutes.", 'err');
+      }
+    } catch (err) {
+      afficher("L'envoi a échoué. Vérifiez votre connexion et réessayez.", 'err');
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
