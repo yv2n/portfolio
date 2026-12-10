@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yvann N'Guetta – Portfolio</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#1f5fbf; --bg:#fafbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 72px; }
+  header p { color:var(--muted); margin:4px 0 0; }
+  h1 { font-size:2rem; margin:0; letter-spacing:-0.01em; }
+  h2 { font-size:1.15rem; margin:44px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  ul.themes { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  ul.themes li { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  ul.themes strong { display:block; }
+  ul.themes span { color:var(--muted); font-size:.95rem; }
+  a { color:var(--accent); }
+  .cta { display:inline-block; margin-top:18px; padding:10px 16px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  .cta:hover { background:#174a96; }
+  footer { margin-top:56px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Yvann N'Guetta</h1>
+    <p>Étudiant en école de commerce à Lille. Je crée des sites web pour de petites entreprises et je m'intéresse à l'automatisation.</p>
+  </header>
+
+  <section>
+    <h2>À propos</h2>
+    <p>Je suis en deuxième année à Lille. J'ai fait un stage en contrôle de gestion dans un cabinet comptable, où j'ai beaucoup travaillé sur Excel. À côté des cours, je monte des sites vitrines et je revends en ligne.</p>
+  </section>
+
+  <section>
+    <h2>Mes thèmes</h2>
+    <ul class="themes">
+      <li><strong>Création de site web</strong><span>Sites vitrines en HTML, WordPress et Elementor.</span></li>
+      <li><strong>Excel</strong><span>Tableaux croisés dynamiques, formules, suivi de budget.</span></li>
+      <li><strong>Marketing digital</strong><span>Réseaux sociaux et présence en ligne d'une petite entreprise.</span></li>
+      <li><strong>Vente en ligne</strong><span>Achat-revente, fiches produits, prix.</span></li>
+      <li><strong>Prise de parole en public</strong><span>Préparer un oral ou un entretien.</span></li>
+    </ul>
+    <a class="cta" href="./contact.html">Me contacter : cours, coaching, recrutement</a>
+  </section>
+
+  <section>
+    <h2>Projets</h2>
+    <p>Formulaire d'inscription à une soirée relié à une automatisation (tableau de suivi et e-mail de confirmation), et ce portfolio, dont la page de contact envoie les demandes à un workflow n8n.</p>
+  </section>
+
+  <footer>Portfolio réalisé dans le cadre du TP n8n, cours Informatique 3.</footer>
+</main>
+</body>
+</html>
